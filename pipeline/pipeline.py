@@ -366,9 +366,9 @@ class Pipeline:
                 _ = track.pop('keypoints_2d', None)
                 _ = track.pop('vitpose', None)
                 _ = track.pop('prhmr_img_feats', None)
-                
-        joblib.dump(self.results, f'{seq_folder}/results.pkl')
         
+        joblib.dump(self.results, f'{seq_folder}/results.pkl')
+
         NUM_FRAMES = len(self.images)
         MCS_OUTPUT_PATH = f'{seq_folder}/world4d.mcs'
         smpl_paths = []

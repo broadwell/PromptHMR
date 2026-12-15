@@ -1,6 +1,7 @@
 import os
 import sys
 import cv2
+import joblib
 import numpy as np
 import torch
 import time
@@ -36,6 +37,9 @@ def main(input_video='data/examples/boxing_short.mp4',
         world4d = pipeline.create_world4d(step=viser_subsample, total=viser_total)
         world4d = {i:world4d[k] for i,k in enumerate(world4d)}
 
+        viser_results = {"images": images, "world4d": world4d, "viser_subsample": viser_subsample, "video_fps": pipeline.fps}
+        joblib.dump(viser_results, os.path.join(output_folder, "viser_results.pkl"))
+
         # Get vertices
         all_verts = []
         for k in world4d:
@@ -54,12 +58,11 @@ def main(input_video='data/examples/boxing_short.mp4',
         all_verts = torch.cat(all_verts)
         [gv, gf, gc] = get_floor_mesh(all_verts, scale=2)
 
-    
         server, gui = viser_vis_world4d(images, 
                                         world4d, 
                                         smplx.faces, 
                                         floor=[gv, gf],
-                                        init_fps=30/viser_subsample)
+                                        init_fps=pipeline.fps/viser_subsample)
         
         url = f'https://localhost:{server.get_port()}'
         print(f'Please use this url to view the results: {url}')
