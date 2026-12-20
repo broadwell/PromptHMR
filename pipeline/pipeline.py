@@ -367,8 +367,6 @@ class Pipeline:
                 _ = track.pop('vitpose', None)
                 _ = track.pop('prhmr_img_feats', None)
        
-        # PMB add fps here
-        self.results["video_fps"] = self.fps
         joblib.dump(self.results, f'{seq_folder}/results.pkl')
 
         NUM_FRAMES = len(self.images)
