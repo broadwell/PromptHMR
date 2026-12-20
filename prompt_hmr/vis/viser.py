@@ -136,11 +136,11 @@ def viser_vis_human(vertices: torch.Tensor, faces: torch.Tensor,
 
 
 def viser_vis_world4d(images, world4d, faces, init_fps=25, block=False, floor=None,
-                      img_maxsize=320):
+                      img_maxsize=320, port=8080):
     try:
         server.scene.reset()
     except NameError:
-        server = viser.ViserServer()
+        server = viser.ViserServer(port=port)
 
     server.scene.world_axes.visible = True
     server.scene.set_up_direction("+y")

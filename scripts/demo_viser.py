@@ -20,6 +20,7 @@ def main(input_results='results/NewJeans_New_Jeans_Practice_Moving_Dg_sagtPGSE_s
          #static_camera=False,
          #run_viser=True,
          #viser_total=1500, 
+         viser_port=3123,
          subsample=1):
 
     smplx = SMPLX_Layer(SMPLX_PATH).cuda()
@@ -70,7 +71,8 @@ def main(input_results='results/NewJeans_New_Jeans_Practice_Moving_Dg_sagtPGSE_s
                                     world4d, 
                                     smplx.faces, 
                                     floor=[gv, gf],
-                                    init_fps=video_fps/subsample)
+                                    init_fps=video_fps/subsample,
+                                    port=viser_port)
     
     url = f'https://localhost:{server.get_port()}'
     print(f'Please use this url to view the results: {url}')
